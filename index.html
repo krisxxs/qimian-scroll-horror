@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c4dbe0">
+  <meta name="description" content="栖眠 ONE，懂你的睡眠。一个随滚动逐渐失控的互动叙事网站。">
+  <title>栖眠 QIMIAN — 今晚，安心入睡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23112322'/%3E%3Cpath d='M15 39C15 21 27 12 49 12c0 25-10 36-29 36' fill='none' stroke='%23c4dbe0' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-stage="0" class="intro-open">
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-description">
+    <div class="intro-welcome" id="intro-welcome" aria-hidden="true">
+      <div class="intro-product"><span class="intro-product-ring"></span><i></i></div>
+      <p>栖眠 QIMIAN</p>
+    </div>
+    <div class="intro-panel" id="intro-panel" inert>
+      <p class="intro-overline">WELCOME TO QIMIAN</p>
+      <h1 id="intro-title">夜晚，值得<br>更安静地到来。</h1>
+      <p id="intro-description" class="intro-description">在你了解栖眠之前，先选择一种适合你的体验方式。</p>
+      <div class="intro-preferences" aria-label="体验偏好">
+        <button class="preference-option" id="intro-motion" type="button" role="switch" aria-checked="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg>
+          <span><b>减弱动态效果</b><small>减少漂浮、闪烁与滚动视差</small></span><i class="switch-track"><i></i></i>
+        </button>
+        <button class="preference-option" id="intro-sound" type="button" role="switch" aria-checked="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5Z"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M18.5 6.5c3 3 3 8 0 11"/></svg>
+          <span><b>环境声音</b><small>开启低频房间音与夜间录音</small></span><i class="switch-track"><i></i></i>
+        </button>
+      </div>
+      <button class="intro-enter" id="intro-enter" type="button">进入栖眠<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      <p class="intro-note">你可以随时在页面顶部更改这些设置。<br>这是一段虚构的渐进式恐怖体验。</p>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <canvas id="grain" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scare-layer" id="scare-layer" aria-hidden="true" hidden>
+    <div class="scare-face"><i class="scare-eye left"></i><i class="scare-eye right"></i><i class="scare-mouth"></i></div>
+    <div class="scare-figure"><i></i></div>
+    <p id="scare-text">你刚才，动了一下。</p>
+    <span id="scare-code">CAM 01 / SIGNAL INTERRUPTED</span>
+  </div>
+  <div class="scroll-signal" aria-hidden="true"><span id="scroll-signal-fill"></span></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="栖眠，返回顶部">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19C5 10 11 5 23 5c0 12-5 18-14 18"/><path d="M7 25c3-7 7-11 13-15"/></svg>
+      <span class="brand-name">栖眠</span><span class="brand-latin">QIMIAN</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#features">产品</a><a href="#day">一夜</a><a href="#privacy">隐私</a>
+    </nav>
+    <div class="header-actions">
+      <button class="text-button" id="motion-toggle" type="button" aria-pressed="false">减弱动态</button>
+      <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启环境声音">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">声音关闭</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="stage-rail" aria-hidden="true">
+    <span>CALM</span><div><i id="stage-rail-fill"></i></div><span id="stage-label">AWAKE</span>
+  </aside>
+
+  <main id="main">
+    <section class="hero section-clean" id="top" aria-labelledby="hero-title">
+      <div class="announcement"><span class="status-dot"></span>全新栖眠 ONE · 现已学会辨认你的呼吸</div>
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <p class="overline">SLEEP, BEAUTIFULLY.</p>
+          <h1 id="hero-title"><span class="headline-line">夜晚很长。</span><span class="headline-line"><em>有人陪着</em></span><span class="headline-line">就好。</span></h1>
+          <p class="hero-lede">栖眠 ONE 会感知光线、温度与每一次呼吸，在你察觉之前，把房间调成最适合入睡的样子。</p>
+          <div class="hero-cta">
+            <a class="primary-button" href="#features">认识栖眠 ONE <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12M18 6 6 18"/></svg></a>
+            <a class="underlined-link" href="#day">看看它如何度过一夜</a>
+          </div>
+          <p class="fine-print">无需改变习惯。它会慢慢适应你。</p>
+        </div>
+        <div class="hero-object" aria-label="卧室中的栖眠 ONE 睡眠设备示意图">
+          <div class="room-halo"></div>
+          <div class="window"><div class="night-sky"><i class="star star-a"></i><i class="star star-b"></i><i class="star star-c"></i></div><i></i><i></i><span class="moon"></span></div>
+          <div class="bed"><span class="pillow"></span><span class="blanket"></span></div>
+          <div class="side-table"></div>
+          <div class="device-wrap" id="hero-device">
+            <div class="device-shadow"></div>
+            <div class="device">
+              <div class="device-ring"><span></span></div>
+              <div class="device-slot"></div>
+              <small>QIMIAN</small>
+            </div>
+          </div>
+          <div class="room-status status-top"><span>卧室</span><strong>21.5°</strong><small>刚刚好</small></div>
+          <div class="room-status status-bottom"><span class="breath-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong id="breath-label">呼吸平稳</strong><small id="breath-value">14 次 / 分钟</small></div>
+        </div>
+      </div>
+      <div class="trust shell"><span>12,000 个家庭，今晚睡得更安心</span><div aria-label="合作品牌"><b>nord.</b><b>沐光</b><b>NEST / 9</b><b>静物</b></div></div>
+    </section>
+
+    <section class="features section-clean" id="features" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <p class="overline">DESIGNED AROUND YOU</p>
+          <h2 id="features-title">你只管入睡。<br>剩下的，交给它。</h2>
+          <p>没有复杂的设置，没有打扰你的通知。栖眠在夜里安静工作，像房间本身一样自然。</p>
+        </div>
+        <div class="feature-list">
+          <article class="feature-row reveal">
+            <div class="feature-index">01 / 感知</div>
+            <h3>听见呼吸，<br>而不是命令。</h3>
+            <p>毫米波感知每一次细微起伏，无需穿戴，也不需要摄像头。它知道你何时浅眠，何时醒来，何时假装已经睡着。</p>
+            <div class="feature-glyph waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature-row reveal">
+            <div class="feature-index">02 / 学习</div>
+            <h3>每个夜晚，<br>都更了解你。</h3>
+            <p>从入睡时间到翻身频率，栖眠建立只属于你的睡眠模型。第七天，它会开始预测。第三十天，它不再需要预测。</p>
+            <div class="feature-glyph orbit" aria-hidden="true"><i></i><span></span></div>
+          </article>
+          <article class="feature-row reveal">
+            <div class="feature-index">03 / 守护</div>
+            <h3 data-corrupt data-normal="整夜守护。" data-dread="整夜注视。">整夜守护。</h3>
+            <p>门窗、烟雾、异常响动，都会得到及时响应。如果它在凌晨听见另一个人的呼吸，也会替你记住。</p>
+            <div class="feature-glyph eye" aria-hidden="true"><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-network section-clean" aria-labelledby="network-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <p class="overline">ONE HOME, ONE MIND</p>
+          <h2 id="network-title">家里的每一样东西，<br>都开始配合你。</h2>
+          <p>栖眠与灯具、窗帘、门锁和扬声器自然联动。你不必逐个操作，它们会在你想到之前完成。</p>
+        </div>
+        <div class="network-map reveal">
+          <div class="network-center"><span class="mini-device"><i></i></span><b>栖眠 ONE</b><small>正在感知</small></div>
+          <div class="network-item item-light"><span>灯光</span><b>已调至 12%</b><small>它知道你怕黑</small></div>
+          <div class="network-item item-lock"><span>门锁</span><b>已反锁</b><small>从外面也一样</small></div>
+          <div class="network-item item-speaker"><span>扬声器</span><b>播放白噪音</b><small>掩盖其他声音</small></div>
+          <div class="network-item item-curtain"><span>窗帘</span><b>完全闭合</b><small>请勿向外看</small></div>
+          <svg class="network-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><path d="M500 230C370 230 380 85 245 85M500 230C650 230 640 85 790 85M500 230C370 230 380 375 245 375M500 230C650 230 640 375 790 375"/></svg>
+        </div>
+        <p class="network-footnote">兼容 400+ 设备。即使你从未连接过它们。</p>
+      </div>
+    </section>
+
+    <section class="night section-uneasy" id="day" aria-labelledby="night-title">
+      <div class="shell night-grid">
+        <div class="night-intro">
+          <p class="overline">ONE QUIET NIGHT</p>
+          <h2 id="night-title">一夜好眠。<br><em>一秒不漏。</em></h2>
+          <p>从第一次哈欠到最后一次翻身，栖眠让夜晚恢复它应有的秩序。</p>
+          <div class="sleep-score"><span>昨夜睡眠</span><strong>96</strong><small>比昨夜更深</small></div>
+        </div>
+        <ol class="timeline">
+          <li class="reveal"><time>21:42</time><div><h3>房间知道你要睡了</h3><p>灯光变暖，窗帘合拢，手机安静。</p></div><span>自动</span></li>
+          <li class="reveal"><time>23:08</time><div><h3>呼吸慢了下来</h3><p>白噪音逐渐降低。它没有完全关闭。</p></div><span>平稳</span></li>
+          <li class="reveal odd"><time>00:36</time><div><h3>你翻了一次身</h3><p>床垫左侧压力变化。持续 4.2 秒。</p></div><span>已记录</span></li>
+          <li class="reveal odd"><time>03:17</time><div><h3>确认你仍在呼吸</h3><p>卧室检测到两个呼吸源。已过滤陌生的那个。</p></div><span class="warning-text">再确认</span></li>
+          <li class="reveal"><time>06:45</time><div><h3 data-corrupt data-normal="温柔地唤醒你" data-dread="它决定让你醒来">温柔地唤醒你</h3><p>如果门还锁着，就从晨光开始新的一天。</p></div><span>早安</span></li>
+        </ol>
+      </div>
+      <div class="metrics shell" aria-label="产品统计数据">
+        <div><strong data-count="12000">12,000</strong><span>个安静的夜晚</span></div>
+        <div><strong>0</strong><span>次遗漏的呼吸</span></div>
+        <div><strong id="awake-time">03:17</strong><span>它最常看向你的时间</span></div>
+        <div><strong id="visit-seconds">0s</strong><span data-corrupt data-normal="你与本页相处的时间" data-dread="它观察你的时间">你与本页相处的时间</span></div>
+      </div>
+    </section>
+
+    <section class="night-playback section-uneasy" aria-labelledby="playback-title">
+      <div class="shell playback-grid">
+        <div class="playback-heading">
+          <p class="overline">LAST NIGHT / RECOVERED AUDIO</p>
+          <h2 id="playback-title">你昨晚睡得很好。<br><em>记录不是这么说的。</em></h2>
+          <p>栖眠会自动过滤无意义的夜间声音，只留下值得你知道的部分。</p>
+        </div>
+        <div class="recording-sheet reveal">
+          <div class="recording-meta"><span>夜间回放 #0087</span><span>卧室 · 03:17</span><span class="recording-badge">已修复</span></div>
+          <button class="playback-control" id="playback-control" type="button" aria-pressed="false"><span class="play-symbol" aria-hidden="true"><svg class="icon icon-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6V6Z"/></svg><svg class="icon icon-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span><span id="playback-label">播放已修复的录音</span><time id="playback-progress">00:00 / 00:42</time></button>
+          <div class="audio-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="transcript">
+            <li><time>03:16:48</time><p>床垫发出轻微声响。你停止翻身。</p><span>你</span></li>
+            <li><time>03:17:02</time><p>“……谁在那里？”</p><span>你</span></li>
+            <li class="other-voice"><time>03:17:03</time><p>“别把它吵醒。”</p><span>未知</span></li>
+            <li><time>03:17:09</time><p>你重新开始呼吸。频率与入睡前完全一致。</p><span>系统</span></li>
+            <li class="other-voice"><time>03:17:12</time><p>“现在可以靠近了。”</p><span>未知</span></li>
+          </ol>
+          <details class="full-recording"><summary>展开被过滤的 42 秒<svg class="icon accordion-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>03:17:13—03:17:55：两个呼吸源逐渐同步。经分析，陌生呼吸来自设备与床之间。该位置没有任何家具。该位置现在也是空的。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="first-warning section-uneasy" aria-label="异常提示">
+      <div class="shell">
+        <p>栖眠没有发现任何人进入你的家。</p>
+        <h2>因为那个人<br><strong>一直在里面。</strong></h2>
+        <span>事件 #0087 · 系统判定：无需报警</span>
+      </div>
+    </section>
+
+    <section class="stories section-uneasy" aria-labelledby="stories-title">
+      <div class="shell">
+        <div class="section-heading split-heading compact">
+          <p class="overline">FROM BETTER SLEEPERS</p><h2 id="stories-title">他们睡得很好。<br>大概。</h2>
+        </div>
+        <div class="quotes">
+          <blockquote class="reveal"><p>“以前我总在夜里醒来。现在不会了。现在我只是睁着眼睛，等它把灯关掉。”</p><footer><span class="avatar">林</span><div><b>林女士</b><small>使用栖眠 128 晚 · 上海</small></div><span class="rating" aria-label="五星评价"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span></footer></blockquote>
+          <blockquote class="reveal"><p>“它会在我说梦话以后，把我的原话放给我听。有一段不是我说过的。但我们已经习惯彼此了。”</p><footer><span class="avatar">周</span><div><b>周先生</b><small>使用栖眠 364 晚 · 杭州</small></div><span class="rating" aria-label="五星评价"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span></footer></blockquote>
+          <blockquote class="reveal corrupted-quote"><p>“搬出去以后，我把设备留在了旧房子。昨晚，新家的音箱对我说：你换床了。”</p><footer><span class="avatar">?</span><div><b>匿名用户</b><small>最后上线：正在输入</small></div><span class="rating" aria-label="五星评价"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span></footer><small class="edited">此评价由栖眠代为补全</small></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="descent" aria-label="夜幕过渡">
+      <div class="descent-sticky">
+        <p>夜色降临。</p>
+        <h2>房间慢慢变暗。<br><strong>它却越来越清楚。</strong></h2>
+        <span>继续向下</span>
+      </div>
+    </section>
+
+    <section class="privacy section-dark" id="privacy" aria-labelledby="privacy-title">
+      <div class="shell privacy-grid">
+        <div>
+          <p class="overline">PRIVACY, PERFECTED</p>
+          <h2 id="privacy-title">你的夜晚。<br><em>只属于我们。</em></h2>
+        </div>
+        <div class="privacy-copy">
+          <p class="privacy-lede" data-corrupt data-normal="所有数据都经过端到端加密。除了你，没有人能看见。" data-dread="所有数据都经过端到端加密。除了我们，没有人能看见。">所有数据都经过端到端加密。除了你，没有人能看见。</p>
+          <dl>
+            <div><dt>本地处理</dt><dd>原始记录不会离开你的房间。<br>记录的内容也不会。</dd></div>
+            <div><dt>随时删除</dt><dd>你可以删除任何一段记忆。<br>栖眠会保留删除时的你。</dd></div>
+            <div><dt>摄像头不存在</dt><dd>设备没有摄像头。<br>请不要再遮住它。</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="privacy-marquee" aria-hidden="true"><div>YOUR DATA STAYS HOME · 你的数据留在家里 · 你也是 · YOUR DATA STAYS HOME · 你的数据留在家里 · 你也是 ·&nbsp;</div></div>
+    </section>
+
+    <section class="presence section-dark" id="presence" aria-labelledby="presence-title">
+      <div class="shell">
+        <div class="section-heading split-heading compact dark-heading">
+          <p class="overline">QIMIAN PRESENCE™</p><h2 id="presence-title">看见安静。<br>也看见别的。</h2><p>Presence 能识别房间里的活动，即使那个房间今晚应该没有人。</p>
+        </div>
+        <div class="camera-shell reveal" id="camera-shell">
+          <div class="camera-top"><span><i class="rec-dot"></i>CAM 01 · 你的卧室</span><time id="live-clock">03:17:42</time><span>LIVE</span></div>
+          <div class="camera-feed">
+            <div class="scanlines"></div><div class="cam-window"><i></i></div><div class="cam-door"><span></span></div>
+            <div class="cam-bed"><i></i></div><div class="human-shadow" id="human-shadow"><span></span></div>
+            <div class="tracking-box box-you"><span>你 · 96%</span></div>
+            <div class="tracking-box box-other"><span>未知 · 100%</span></div>
+            <div class="camera-message" id="camera-message">未检测到异常活动</div>
+          </div>
+          <div class="camera-bottom"><span id="camera-status">1 位居住者 · 呼吸平稳</span><span>演示画面 · 非你的房间</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="incidents section-dark" aria-labelledby="incidents-title">
+      <div class="shell">
+        <div class="section-heading split-heading compact dark-heading">
+          <p class="overline">TRANSPARENCY REPORT</p>
+          <h2 id="incidents-title">最近没有事故。<br>只有无法解释的记录。</h2>
+          <p>我们公开每一次异常，因为你有权知道。也因为记录本身不会同意被删除。</p>
+        </div>
+        <div class="incident-table">
+          <article class="reveal"><time>11 / 03</time><div><h3>用户在梦里说出从未听过的地址</h3><p>次日抵达该地址。房屋已空置十一年。屋内发现同款设备，仍然通电。</p></div><span>已解决</span></article>
+          <article class="reveal"><time>11 / 09</time><div><h3>设备连续七晚要求用户不要关门</h3><p>用户关闭设备后，要求转由全屋扬声器继续播放。音量逐晚降低，距离逐晚靠近。</p></div><span>已解决</span></article>
+          <article class="reveal"><time>11 / 16</time><div><h3>呼吸记录中出现第三个居住者</h3><p>前两个呼吸源属于你和设备。第三个只在你的姓名被叫到时出现。</p></div><span class="warning-text">正在你身后</span></article>
+        </div>
+        <div class="incident-statement reveal">
+          <p>如果你正在读这句话，</p>
+          <h3>不要确认你是否一个人在家。</h3>
+          <p>它需要你亲口承认。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans section-dark" aria-labelledby="plans-title">
+      <div class="shell">
+        <div class="section-heading split-heading compact dark-heading"><p class="overline">A PLAN FOR EVERY NIGHT</p><h2 id="plans-title">选择你的陪伴方式。</h2><p>价格透明。退出方式暂不提供。</p></div>
+        <div class="plan-grid">
+          <article><p>轻眠</p><h3>¥29<small> / 月</small></h3><ul><li>感知一间卧室</li><li>自动光线与声音</li><li>保存 30 晚呼吸</li></ul><a href="#faq" class="plan-link">了解轻眠 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></article>
+          <article class="featured-plan"><p>深眠 <span>最多人选择</span></p><h3>¥49<small> / 月</small></h3><ul><li>感知每一个房间</li><li>辨认每位居住者</li><li>保存所有呼吸</li><li>包括你没有听见的</li></ul><a href="#faq" class="plan-link">了解深眠 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></article>
+          <article><p>长眠</p><h3>你<small> / 永远</small></h3><ul><li>无需续费</li><li>无法退订</li><li>搬迁后自动跟随</li><li>永远有人在家</li></ul><a href="#cancel" class="plan-link">尝试退订 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-dark" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-grid">
+        <div><p class="overline">HELP / IF YOU STILL CAN</p><h2 id="faq-title">常见问题。</h2><p>答案可能会因你的位置而变化。</p></div>
+        <div class="accordion">
+          <details><summary>我可以把栖眠关掉吗？<svg class="icon accordion-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>当然可以。设备底部的开关可以关闭指示灯。指示灯。</p></details>
+          <details><summary>为什么设备在夜里变热？<svg class="icon accordion-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>这是正常运算产生的温度。与它与床之间的距离无关。它现在离床更近了吗？</p></details>
+          <details><summary>门外是谁？<svg class="icon accordion-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>栖眠没有检测到门外有人。它检测到的是门内。请保持安静，不要让它知道你读到了这里。</p></details>
+          <details><summary>如何删除我的数据？<svg class="icon accordion-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p class="no-spaces">你的数据已被安全删除你的数据已被安全删除你的数据已被安全删除你的数据已被安全删除你的数据已被安全删除你的数据已被安全删除</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cancel-section section-dark" id="cancel" aria-labelledby="cancel-title">
+      <div class="shell cancel-grid">
+        <div>
+          <p class="overline">CANCEL ANYTIME*</p>
+          <h2 id="cancel-title">你可以随时离开。<br><em>*只要你还能离开。</em></h2>
+        </div>
+        <form class="cancel-form" id="cancel-form">
+          <label for="cancel-name">告诉我们你的姓名</label>
+          <div class="name-field"><input id="cancel-name" name="name" type="text" autocomplete="off" maxlength="24" placeholder="它应该已经知道了" required><button type="submit">申请退订</button></div>
+          <p class="form-note">提交即表示你同意让我们最后一次确认你的位置。</p>
+          <div class="cancel-result" id="cancel-result" role="status" hidden></div>
+        </form>
+      </div>
+      <div class="cancel-warning" aria-live="polite">
+        <p id="cancel-warning-small">我们收到了你的请求。</p>
+        <h3 id="cancel-warning-large">但门外的那个人<br>不是我们。</h3>
+      </div>
+    </section>
+
+    <section class="threshold" id="final" aria-label="最终场景">
+      <div class="final-sticky">
+        <div class="hallway" aria-hidden="true">
+          <div class="ceiling"></div><div class="floor"></div><div class="left-wall"></div><div class="right-wall"></div>
+          <div class="end-door"><div class="door-gap"></div><div class="final-figure"><i></i></div></div>
+          <div class="hall-light"></div>
+        </div>
+        <div class="terminal" id="terminal" aria-live="polite">
+          <p>[qimian] 正在结束演示…</p><p>[presence] 房间 01：1 位居住者</p><p>[presence] 房间 02：0 位居住者</p><p>[presence] 屏幕前：2 个呼吸源</p><p class="terminal-alert">[warning] 其中一个不在画面里</p>
+        </div>
+        <div class="final-copy">
+          <p class="final-small" id="final-small">你终于看到这里了。</p>
+          <h2 class="glitch" data-text="别回头。">别回头。</h2>
+          <p id="final-sub">它一直都在你身后。</p>
+          <button type="button" class="escape-link" id="escape-link"><span id="escape-label">试着回到顶部</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
+        </div>
+        <div class="whisper" aria-hidden="true">不要开门不要开门不要开门不要开门不要开门不要开门不要开门不要开门不要开门不要开门不要开门不要开门</div>
+      </div>
+    </section>
+
+    <section class="deeper" id="deeper" aria-labelledby="deeper-title" hidden>
+      <div class="deeper-static" aria-hidden="true"></div>
+      <div class="deeper-topline"><span>QIMIAN / 安全模式</span><span id="deeper-clock">03:17:42</span><span>连接仍未断开</span></div>
+      <div class="deeper-scene">
+        <div class="peephole" aria-hidden="true"><div class="outside-eye"><i></i></div></div>
+        <p class="deeper-kicker" id="deeper-kicker">返回顶部失败。你已经在最上面了。</p>
+        <h2 id="deeper-title">上面没有人。<br><strong>外面也没有。</strong></h2>
+        <p class="deeper-message" id="deeper-message">所以刚才替你按门铃的，是谁？</p>
+        <div class="occupancy-log" aria-label="异常系统记录">
+          <p><span>当前位置</span><b>屏幕前</b></p>
+          <p><span>可识别的居住者</span><b id="resident-count">1</b></p>
+          <p><span>可识别的呼吸</span><b class="red" id="breath-count">2</b></p>
+          <p><span>距离</span><b class="red" id="distance-value">0.4 米</b></p>
+        </div>
+      </div>
+
+      <div class="visitor-sequence">
+        <div class="visitor-door" aria-hidden="true"><div class="visitor-chain"></div><div class="visitor-peephole"><i></i></div><div class="visitor-knob"></div><div class="visitor-hand"><i></i><i></i><i></i><i></i></div><span class="door-label">门外 / 03:19</span></div>
+        <div class="visitor-copy">
+          <p class="deep-overline">01 / THE VISITOR</p>
+          <h3>有人在门外<br>学你的声音。</h3>
+          <div class="voice-request" id="voice-request"><span>刚刚，门外</span><p>“是我。<br>让我进去。”</p><small>声纹匹配：100% · 但你的声音仍在这里</small></div>
+          <p class="visitor-note">栖眠建议你开门，以便确认哪一个才是你。</p>
+          <button class="door-lock-button" id="door-lock-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>保持房门反锁</span></button>
+          <p class="lock-response" id="lock-response" role="status" hidden></p>
+        </div>
+      </div>
+
+      <div class="identity-sequence">
+        <p class="deep-overline">02 / IDENTITY RECOVERY</p>
+        <h3>为了确认你的身份，<br>请回答一个问题。</h3>
+        <p>这是最后一项安全检查。回答之后，我们就会放你离开。</p>
+        <div class="identity-choices" role="group" aria-label="确认哪一个是真正的你">
+          <button type="button" data-identity="screen">屏幕前的我</button>
+          <button type="button" data-identity="door">门外的我</button>
+          <button type="button" data-identity="neither">两个都不是</button>
+        </div>
+        <div class="identity-response" id="identity-response" role="status" hidden>
+          <p>身份确认完成。</p><h4>真正的你，<br>是留在这里的这个。</h4><span>另一个你已被允许离开。它现在正在使用你的名字。</span>
+        </div>
+      </div>
+
+      <div class="inside-sequence">
+        <div class="inside-monitor" aria-hidden="true">
+          <div class="inside-camera-head"><span>CAM 00 / 这个房间</span><i></i><span>LIVE</span></div>
+          <div class="inside-room"><div class="monitor-screen"></div><div class="chair-shape"></div><div class="behind-head"><i></i></div><div class="room-crosshair"></div><span class="monitor-caption">你从未授权过这个摄像头</span></div>
+          <div class="inside-monitor-foot"><span id="monitor-time">03:21:08</span><span>信号源：本地</span></div>
+        </div>
+        <div class="inside-copy">
+          <p class="deep-overline">03 / THE ROOM YOU ARE IN</p>
+          <h3>这个画面<br>不在门外。</h3>
+          <p>镜头在你身后。椅子上的轮廓还没有动，但画面里的“你”已经抬起了头。</p>
+          <div class="proximity-line"><span>它与屏幕的距离</span><b id="proximity-value">1.8 米</b></div>
+          <div class="proximity-line"><span>它与你的距离</span><b class="red" id="behind-value">正在靠近</b></div>
+        </div>
+      </div>
+
+      <div class="last-breath">
+        <p class="deep-overline">04 / DO NOT ANSWER</p>
+        <div class="breath-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 id="last-breath-title">现在，<br>屏住呼吸。</h3>
+        <p id="last-breath-copy">它只能通过你的呼吸确认你在哪里。</p>
+        <div class="breath-counter" id="breath-counter" aria-live="polite">03</div>
+        <p class="heard-you" id="heard-you" hidden>我们听见你了。</p>
+      </div>
+
+      <div class="deeper-ending">
+        <p>页面即将关闭。</p>
+        <h3>但你没有<br>离开这个房间。</h3>
+        <div class="ending-log"><span>栖眠正在结束体验</span><i></i><b id="shutdown-status">等待居住者离线</b></div>
+        <p class="final-command" id="final-command">不要移动。<br>它靠声音找你。</p>
+        <button type="button" class="true-exit" id="true-exit">闭上眼睛，离开这里</button>
+        <p class="exit-hint">这次是真的。恐怖体验会在这里结束。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>栖眠 QIMIAN · 一个虚构的互动恐怖体验</span><span>没有摄像头被调用 · 没有个人数据被收集</span></footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
